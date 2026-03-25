@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}My Profile — NoteVault{% endblock %}
+
+{% block content %}
+
+<div class="profile-page">
+
+  <!-- Hero card -->
+  <div class="profile-hero">
+    <div class="profile-hero-avatar">{{ user.username[0].upper() }}</div>
+    <div class="profile-hero-info">
+      <div class="profile-hero-name">{{ user.username }}</div>
+      <div class="profile-hero-email">{{ user.email }}</div>
+
+    </div>
+  </div>
+
+  <!-- Profile grid -->
+  <div class="profile-grid">
+
+    <!-- Update personal info -->
+    <div class="profile-section">
+      <h3 class="profile-section-title">
+        <div class="section-icon">👤</div>
+        Personal Information
+      </h3>
+
+      <form method="POST" action="{{ url_for('profile') }}">
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input type="text" name="username" class="form-control"
+                 value="{{ user.username }}" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" name="email" class="form-control"
+                 value="{{ user.email }}" required autocomplete="email">
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-accent" type="submit">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            Save Changes
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Change Password -->
+    <div class="profile-section">
+      <h3 class="profile-section-title">
+        <div class="section-icon">🔑</div>
+        Change Password
+      </h3>
+
+      <form method="POST" action="{{ url_for('change_password') }}">
+        <div class="form-group">
+          <label class="form-label">Current Password</label>
+          <input type="password" name="current_password" class="form-control"
+                 placeholder="Enter current password" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">New Password</label>
+          <input type="password" name="new_password" class="form-control"
+                 placeholder="Enter new password" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirm New Password</label>
+          <input type="password" name="confirm_password" class="form-control"
+                 placeholder="Re-enter new password" required>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-warning" type="submit">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            Update Password
+          </button>
+        </div>
+      </form>
+    </div>
+
+  </div><!-- /profile-grid -->
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Reset Password{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    
+    <div class="auth-logo">🔒</div>
+    <h2 class="auth-title">Reset Password</h2>
+    <p class="auth-sub">Enter your new password</p>
+
+    <form method="POST">
+      <div class="form-group">
+        <label class="form-label">New Password</label>
+        <input type="password" name="password" class="form-control" placeholder="Enter new password" required>
+      </div>
+
+      <button class="btn btn-accent btn-full" type="submit" style="margin-top:0.5rem;">
+        Reset Password →
+      </button>
+    </form>
+
+    <p class="auth-link">
+      <a href="/login">Back to Login</a>
+    </p>
+
+  </div>
+</div>
+{% endblock %}
